@@ -2,6 +2,7 @@ package cl.checkpoint.biblioteca.controller;
 
 import cl.checkpoint.biblioteca.model.Material;
 import cl.checkpoint.biblioteca.service.MaterialService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.*;
 import java.util.List;
@@ -15,9 +16,11 @@ public class MaterialController {
         this.service = service;
     }
 
+    /** GET /api/materiales?disponible=true&tipo=JUEGO (ambos filtros son opcionales) */
     @GetMapping
-    public List<Material> listar() {
-        return service.listar();
+    public List<Material> listar(@RequestParam(required = false) Boolean disponible,
+            @RequestParam(required = false) String tipo) {
+        return service.listar(disponible, tipo);
     }
 
     @GetMapping("/{id}")
@@ -27,12 +30,12 @@ public class MaterialController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Material crear(@RequestBody Material item) {
+    public Material crear(@Valid @RequestBody Material item) {
         return service.crear(item);
     }
 
     @PutMapping("/{id}")
-    public Material actualizar(@PathVariable Long id, @RequestBody Material item) {
+    public Material actualizar(@PathVariable Long id, @Valid @RequestBody Material item) {
         return service.actualizar(id, item);
     }
 
